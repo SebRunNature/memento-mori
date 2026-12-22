@@ -3,7 +3,7 @@ layout: default
 title: "Confidentialité — Montre de Vie"
 description: "Les données saisies dans la Montre de Vie restent dans ton navigateur : ce qui est sauvegardé en local, et les rares cas où une donnée part vers un tiers."
 canonical: "https://montre-de-vie.com/confidentialite/"
-last_modified_at: 2026-10-12
+last_modified_at: 2026-12-22
 ---
 
 <style>
@@ -20,7 +20,6 @@ last_modified_at: 2026-10-12
 .conf-table td { padding:10px 12px; border-bottom:1px solid var(--border); color:var(--muted); vertical-align:top; }
 .conf-tag { display:inline-block; font-size:.68rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; padding:2px 8px; border-radius:20px; }
 .conf-tag.local { background:rgba(0,152,98,.1); color:var(--green-lt); }
-.conf-tag.tiers { background:rgba(245,158,11,.12); color:var(--amber-lt); }
 .conf-confirm { background:rgba(245,158,11,.06); border:1px solid rgba(245,158,11,.25); border-radius:10px; padding:10px 14px; font-size:.82rem; color:#92400e; margin:12px 0; }
 .conf-updated { font-size:.8rem; color:var(--dim); text-align:center; margin-top:40px; }
 </style>
@@ -67,15 +66,15 @@ last_modified_at: 2026-10-12
     <tr><td><strong>Formspree</strong></td><td>Si tu t'inscris pour débloquer ton plan d'action, si tu t'inscris à la newsletter depuis un article, ou si tu notes un article (la note et l'adresse de la page sont transmises, sans nom ni e-mail)</td><td>Ton nom et ton email, transmis par Formspree à l'éditeur du site puis ajoutés à la liste d'envoi de Montre de Vie (nouveaux articles et outils) si tu as coché la case de consentement. Aucune de tes données de santé n'est transmise.</td></tr>
 {% if site.guide_url contains 'payhip.com' %}
     <tr><td><strong>Payhip</strong></td><td>Si tu demandes le guide gratuit (le bouton ouvre le site de Payhip)</td><td>L'adresse e-mail que tu y saisis, pour t'envoyer le lien de téléchargement. Rien n'est demandé ni enregistré sur montre-de-vie.com.</td></tr>
-{% endif %}    <tr><td><strong>OneSignal</strong></td><td>Au chargement de chaque page (notifications push)</td><td>Des données techniques liées à l'abonnement aux notifications (ex. identifiant d'appareil). <span class="conf-tag tiers">À CONFIRMER</span> — le détail exact du traitement dépend de la politique de confidentialité de OneSignal.</td></tr>
+{% endif %}    <tr><td><strong>OneSignal</strong></td><td>Au chargement de chaque page (notifications push)</td><td>Des données techniques : adresse IP, navigateur, système, modèle d'appareil, pays, pages visitées, identifiant unique, et un jeton d'abonnement si tu acceptes les notifications. OneSignal indique ne pas conserver l'adresse IP des visiteurs situés dans l'Union européenne. Les données sont hébergées en Europe et accessibles depuis les États-Unis. Durée : un abonné inactif est supprimé après 18 mois avec l'offre gratuite de OneSignal ; avec une offre payante, ses données restent jusqu'à leur suppression par l'éditeur du site.</td></tr>
     <tr><td><strong>Google Fonts</strong></td><td>Au chargement de chaque page (polices du site)</td><td>L'adresse IP et les informations techniques standard de toute requête vers un serveur externe.</td></tr>
     <tr><td><strong>jsPDF (CDN Cloudflare)</strong></td><td>Sur la page /montre/, pour générer le PDF</td><td>Chargement d'un script ; aucune donnée personnelle n'y est envoyée, le PDF est généré localement dans ton navigateur.</td></tr>
-    <tr><td><strong>GitHub Pages</strong> (hébergeur du site)</td><td>À chaque visite</td><td>Journaux techniques standard d'hébergement (adresse IP, requêtes). <span class="conf-tag tiers">À CONFIRMER</span> — durée de conservation définie par GitHub, pas par ce site.</td></tr>
+    <tr><td><strong>GitHub Pages</strong> (hébergeur du site)</td><td>À chaque visite</td><td>Ton adresse IP, que GitHub enregistre et conserve pour des raisons de sécurité, que tu aies ou non un compte GitHub. Sa documentation ne précise pas de durée de conservation. Ce site n'a pas accès à ces journaux.</td></tr>
   </tbody>
 </table>
 </div>
 
-<div class="conf-confirm">⚠️ Les lignes marquées <strong>À CONFIRMER</strong> dépendent de politiques de confidentialité de prestataires tiers que nous ne contrôlons pas directement. Pour le détail exact, consulte la politique de confidentialité du prestataire concerné.</div>
+<div class="conf-confirm">Les lignes OneSignal et GitHub Pages reprennent ce que ces prestataires publient, consulté en décembre 2026 : <a href="https://onesignal.com/privacy_policy" target="_blank" rel="noopener">politique de confidentialité de OneSignal</a>, <a href="https://documentation.onesignal.com/docs/en/data-collected-by-the-onesignal-sdk" target="_blank" rel="noopener">données collectées par OneSignal</a>, <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener">documentation de GitHub Pages</a>. Ils peuvent modifier ces règles.</div>
 
 <h2 class="conf-section-title">Ce que le site ne fait pas</h2>
 
@@ -87,4 +86,4 @@ last_modified_at: 2026-10-12
 
 <p class="conf-prose">Pour toute question sur cette page ou une demande liée à tes données, utilise la page <a href="/contact/" class="internal-link" style="color:var(--amber-lt);text-decoration:none;font-weight:600">Contact</a>. Les informations relatives à l'éditeur du site sont disponibles sur la <a href="/mentions-legales/" class="internal-link" style="color:var(--amber-lt);text-decoration:none;font-weight:600">page Mentions légales</a>.</p>
 
-<p class="conf-updated">Dernière mise à jour : octobre 2026</p>
+<p class="conf-updated">Dernière mise à jour : décembre 2026</p>

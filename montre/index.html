@@ -957,6 +957,19 @@ const LIFE_TABLE = [
   [0, 80.3, 85.9], [20, 60.9, 66.3], [40, 41.7, 46.7], [60, 23.9, 27.9], [65, 20.0, 23.6],
   [70, 15.41, 18.79], [75, 11.99, 14.74], [80, 8.84, 10.97], [85, 6.11, 7.67], [90, 4.01, 5.04], [95, 2.68, 3.27], [100, 2.09, 2.23]
 ];
+// Poids des ajustements selon l'âge : une même habitude ne peut pas retirer (ou ajouter) autant d'années
+// à 70 ans qu'à 40, puisqu'il en reste moins. Ordre de grandeur obtenu en appliquant un risque de décès
+// multiplié par 2 à 3 à la table INSEE 2020-2022 et en comparant les années perdues à chaque âge. Règle de l'outil.
+const AGE_WEIGHT = [[50, 1], [60, 0.8], [70, 0.6], [80, 0.4], [90, 0.25], [100, 0.15]];
+function ageWeight(age) {
+  if (age <= AGE_WEIGHT[0][0]) return 1;
+  const i = AGE_WEIGHT.findIndex(x => x[0] > age);
+  if (i < 0) return AGE_WEIGHT[AGE_WEIGHT.length - 1][1];
+  const a = AGE_WEIGHT[i - 1], b = AGE_WEIGHT[i];
+  return a[1] + (b[1] - a[1]) * (age - a[0]) / (b[0] - a[0]);
+}
+// Minimum affiché : un quart des années restantes moyennes à cet âge (au moins 1 an).
+const MIN_SHARE = 0.25;
 // Espérance de vie de départ : âge actuel + années restantes moyennes, interpolées entre deux âges de la table.
 function baseLifeExpectancy(sexe, age) {
   const c = sexe === 'F' ? 2 : 1, last = LIFE_TABLE[LIFE_TABLE.length - 1];
@@ -1338,18 +1351,21 @@ function calcChronoExpectancy() {
   if (bi2.rhr != null) deltaEV += lifeExpectancyDeltaFromBio(rhrToDelta(bi2.rhr), age);
   const vo2v = parseFloat(document.getElementById('vo2max').value) || null;
   if (vo2v && D.sexe) deltaEV += lifeExpectancyDeltaFromBio(vo2maxToDelta(vo2v, age, D.sexe), age);
-  const totalLife = Math.round(Math.max(base + deltaEV, age + 1));
+  const minLife = age + Math.max((base - age) * MIN_SHARE, 1);
+  const rawLife = base + deltaEV * ageWeight(age);
+  const floored = rawLife < minLife;
+  const totalLife = Math.max(Math.round(floored ? minLife : rawLife), age + 1);
   const yearsLeft = Math.max(totalLife - age, 1);
   const pct = Math.min(Math.round((age / totalLife) * 100), 99);
-  return { totalLife, yearsLeft, pct, base };
+  return { totalLife, yearsLeft, pct, base, floored };
 }
 
 // Écart (en années) entre l'espérance estimée et l'espérance de départ (INSEE, selon l'âge et le sexe).
-// null quand le résultat est au minimum de l'outil (âge + 1 an) : l'écart n'aurait pas de sens.
+// null quand le résultat est au minimum de l'outil : l'écart n'aurait pas de sens.
 // Résultat enregistré avant décembre 2026 : le départ était l'espérance de vie à la naissance.
 function startLife(chrono) { return chrono.base ?? (D.sexe === 'F' ? 85.9 : 80.3); }
 function lifeGap(age, chrono) {
-  if (chrono.totalLife <= age + 1) return null;
+  if (chrono.floored ?? chrono.totalLife <= age + 1) return null;
   const base = startLife(chrono);
   const gap = Math.round((chrono.totalLife - base) * 10) / 10;
   return Math.abs(gap) <= 0.5 ? 0 : gap; // un demi-an au plus : simple arrondi de l'espérance affichée
@@ -1534,7 +1550,7 @@ function buildDonut(age, chrono, bio) {
   const gDEl=document.getElementById("donut-gain-dot");
   const vs=" par rapport à l'espérance de départ ("+fr1(startLife(chrono))+" ans)";
   const an=x=>fr1(x)+(x>=2?" ans":" an");
-  if(gainAns===null){gEl.textContent="Non calculé";gEl.style.color="var(--muted)";gAEl.textContent="l'outil affiche ici son minimum : ton âge plus un an";gDEl.style.background="#d4d4d8";}
+  if(gainAns===null){gEl.textContent="Non calculé";gEl.style.color="var(--muted)";gAEl.textContent="l'outil affiche ici son minimum, un quart des années restantes moyennes à ton âge";gDEl.style.background="#d4d4d8";}
   else if(gainAns>0){gEl.textContent="+"+gainSem.toLocaleString("fr-FR")+" sem.";gEl.style.color="var(--green-lt)";gAEl.textContent="soit +"+an(gainAns)+vs;gDEl.style.background="#009862";}
   else if(gainAns<0){gEl.textContent="−"+gainSem.toLocaleString("fr-FR")+" sem.";gEl.style.color="#dc2626";gAEl.textContent="soit −"+an(-gainAns)+vs;gDEl.style.background="#e05555";}
   else{gEl.textContent="Neutre";gEl.style.color="var(--muted)";gAEl.textContent="égale à l'espérance de départ";gDEl.style.background="#d4d4d8";}

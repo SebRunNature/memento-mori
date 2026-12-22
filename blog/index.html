@@ -21,6 +21,18 @@ last_modified_at: 2026-08-30
   font-size: .9rem; color: var(--muted);
   font-weight: 400; line-height: 1.6;
 }
+.blog-themes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 40px; }
+.blog-theme {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 18px 20px;
+}
+.blog-theme h2 { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+.blog-theme ul { list-style: none; padding: 0; margin: 0; }
+.blog-theme li { font-size: .9rem; line-height: 1.5; padding: 4px 0; }
+.blog-theme a { color: var(--amber-lt); text-decoration: none; }
+.blog-theme a:hover { text-decoration: underline; }
+.blog-all { font-size: 1.4rem; font-weight: 800; letter-spacing: -.02em; color: var(--text); margin-bottom: 20px; }
+@media (max-width: 560px) { .blog-themes { grid-template-columns: 1fr; } }
 .blog-empty {
   color: var(--muted); font-size: .9rem;
   padding: 40px 0; text-align: center;
@@ -33,6 +45,46 @@ last_modified_at: 2026-08-30
   <p class="page-sub">Trail, nutrition, bien-être — tout ce qui rallonge le compteur.</p>
 </div>
 
+<nav class="blog-themes" aria-label="Articles par thème">
+  <div class="blog-theme">
+    <h2>Espérance de vie</h2>
+    <ul>
+      <li><a href="/blog/2026/08/30/comment-calculer-son-esperance-de-vie/">Calculer son espérance de vie</a></li>
+      <li><a href="/blog/2026/05/06/courir-augmente-esperance-de-vie-combien-annees/">Courir et espérance de vie</a></li>
+      <li><a href="/blog/vo2max-longevite/">VO₂max et espérance de vie</a></li>
+    </ul>
+  </div>
+  <div class="blog-theme">
+    <h2>Âge biologique</h2>
+    <ul>
+      <li><a href="/blog/age-biologique/">Définition et calcul</a></li>
+      <li><a href="/blog/age-biologique-vs-age-chronologique/">Âge biologique ou chronologique ?</a></li>
+      <li><a href="/blog/phenoage-algorithme-age-biologique/">PhenoAge : la formule</a></li>
+      <li><a href="/blog/biomarqueurs-age-biologique/">Les biomarqueurs</a></li>
+      <li><a href="/blog/reduire-age-biologique/">Le réduire : ce que montrent les études</a></li>
+      <li><a href="/blog/2026/11/09/test-age-biologique-gratuit-ou-payant/">Test gratuit ou payant</a></li>
+    </ul>
+  </div>
+  <div class="blog-theme">
+    <h2>Mesurer sa forme</h2>
+    <ul>
+      <li><a href="/blog/2026/06/24/vo2max-selon-l-age-tableau-normes-et-comment-progresser/">VO₂max par âge : le tableau</a></li>
+      <li><a href="/blog/2026/05/11/force-prehension-predicateur-longevite-test-10-secondes/">Force de préhension</a></li>
+      <li><a href="/blog/2026/06/13/comment-savoir-si-mon-corps-vieillit-bien-5-signaux/">Cinq signaux à surveiller</a></li>
+    </ul>
+  </div>
+  <div class="blog-theme">
+    <h2>Vivre au Luxembourg</h2>
+    <ul>
+      <li><a href="/blog/2026/05/30/vit-on-plus-longtemps-luxembourg/">Espérance de vie au Luxembourg</a></li>
+      <li><a href="/blog/2026/05/24/luxembourg-vs-france-esperance-vie-moselle-comparaison/">Luxembourg ou France ?</a></li>
+      <li><a href="/blog/2026/05/26/retraite-anticipee-luxembourg-annees-longevite/">Retraite anticipée</a></li>
+      <li><a href="/blog/2026/05/12/frontalier-luxembourg-annees-vie-voiture-trajet/">Frontaliers : le temps de trajet</a></li>
+    </ul>
+  </div>
+</nav>
+
+<h2 class="blog-all">Tous les articles</h2>
 <div class="post-list">
   {% for post in site.posts %}
   <a class="post-card" href="{{ post.url }}">

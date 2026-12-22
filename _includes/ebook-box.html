@@ -5,7 +5,7 @@
     <p class="ebook-label">Guide gratuit · PDF</p>
     <p class="ebook-title">Suivre sa longévité sans se prendre la tête</p>
     <p class="ebook-text">Sommeil, alimentation, compléments : ce que disent les études, en 9 pages, avec une feuille de suivi à imprimer.</p>
-    <a class="ebook-btn" href="{{ site.guide_url }}" download>Télécharger le guide</a>
-    <p class="ebook-note">Sans compte ni e-mail. <a href="/guide-longevite/">Voir ce qu'il contient</a></p>
+    <a class="ebook-btn" href="{{ site.guide_url }}" {% if site.guide_url contains 'payhip.com' %}target="_blank" rel="noopener"{% else %}download{% endif %}>{% if site.guide_url contains 'payhip.com' %}Recevoir le guide gratuit{% else %}Télécharger le guide{% endif %}</a>
+    <p class="ebook-note">{% if site.guide_url contains 'payhip.com' %}Envoyé par e-mail via Payhip.{% else %}Sans compte ni e-mail.{% endif %} <a href="/guide-longevite/">Voir ce qu'il contient</a></p>
   </div>
 </aside>

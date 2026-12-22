@@ -146,6 +146,7 @@ retenir: "Dans les études d'observation, les coureurs vivent en moyenne environ
   <div class="further-reading">
     <p>📖 Lectures complémentaires</p>
     <ul>
+      <li><a href="/blog/2026/06/24/vo2max-selon-l-age-tableau-normes-et-comment-progresser/"><strong>VO₂max par âge : le tableau pour savoir où tu te situes</strong></a> — les repères par âge et par sexe.</li>
       <li><a href="/blog/vo2max-longevite/"><strong>VO2 max et espérance de vie</strong></a> — ce que disent trois grandes études sur la forme cardiorespiratoire.</li>
       <li><a href="/blog/2026/05/22/trail-grande-region-mullerthal-esperance-vie/"><strong>Trail dans le Mullerthal et la Grande Région</strong></a> — nature et longévité.</li>
       <li><a href="/blog/2026/08/30/comment-calculer-son-esperance-de-vie/"><strong>Calculer son espérance de vie</strong></a> — la méthode et les chiffres INSEE.</li>

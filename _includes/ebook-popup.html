@@ -1,0 +1,27 @@
+{% comment %}Fenêtre e-book (accueil et /blog/) : après 8 s, une seule fois par visiteur (localStorage, aucun cookie). Sur mobile, bandeau en bas d'écran sans voile.{% endcomment %}
+<div class="ebook-veil" id="ebookVeil" hidden></div>
+<div class="ebook-pop" id="ebookPop" role="dialog" aria-modal="false" aria-labelledby="ebookPopTitle" hidden>
+  <button type="button" class="ebook-close" aria-label="Fermer">×</button>
+  <img src="/assets/guide-longevite/couverture-guide-longevite.webp" alt="" width="480" height="681" loading="lazy">
+  <div>
+    <p class="ebook-label">Guide gratuit · PDF</p>
+    <p class="ebook-title" id="ebookPopTitle">Suivre sa longévité sans se prendre la tête</p>
+    <p class="ebook-text">Sommeil, alimentation, compléments : ce que disent les études, en 9 pages, avec une feuille de suivi à imprimer.</p>
+    <a class="ebook-btn" href="/guide-longevite/">Voir le guide gratuit</a>
+    <p class="ebook-note">Sans compte ni e-mail.</p>
+  </div>
+</div>
+<script>
+(function(){
+  var KEY='mdv_ebook_vu',pop=document.getElementById('ebookPop'),veil=document.getElementById('ebookVeil');
+  try{if(localStorage.getItem(KEY))return}catch(e){return}
+  function close(){pop.hidden=true;veil.hidden=true}
+  pop.querySelector('.ebook-close').addEventListener('click',close);
+  veil.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  setTimeout(function(){
+    try{localStorage.setItem(KEY,'1')}catch(e){return}
+    pop.hidden=false;veil.hidden=false;
+  },8000);
+})();
+</script>

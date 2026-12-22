@@ -1,0 +1,5 @@
+{% comment %}Affiche include.html en plaçant l'encart e-book juste avant la troisième section (h2). Front matter : ebook_section: 4 pour changer de section, ebook: false pour le retirer.{% endcomment %}
+{% assign ebook_parts = include.html | split: '<h2' %}
+{% assign ebook_section = page.ebook_section | default: 3 %}
+{% if page.ebook == false or ebook_parts.size <= ebook_section %}{{ include.html }}{% else %}{% for part in ebook_parts %}{% if forloop.index0 == ebook_section %}{% include ebook-box.html %}
+{% endif %}{% unless forloop.first %}<h2{% endunless %}{{ part }}{% endfor %}{% endif %}

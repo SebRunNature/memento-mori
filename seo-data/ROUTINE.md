@@ -12,7 +12,7 @@ Les données Search Console peuvent venir de deux sources :
 - 100 lignes maximum par requête ;
 - seulement les données récentes (depuis le 28 octobre 2026 à cette date) ;
 - une allocation quotidienne de requêtes (elle se renouvelle toutes les 24 heures) ;
-- la période d'essai gratuite a expiré le 24 octobre : si le connecteur cesse de répondre, passe à la source B.
+- la période d'essai gratuite a expiré le 24 octobre : si le connecteur cesse de répondre, passe à la source B. **Constaté le 22 décembre 2026 : le connecteur refuse les requêtes (essai expiré). Utiliser la source B.**
 
 **Source B : exports manuels.** Dans Search Console → Performances → Résultats de recherche, choisis les 28 derniers jours, puis exporte (bouton « Exporter » en haut à droite, format CSV) :
 1. l'onglet **Pages** → `gsc-pages.csv` ;

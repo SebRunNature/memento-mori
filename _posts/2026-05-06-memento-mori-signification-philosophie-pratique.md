@@ -297,6 +297,8 @@ retenir: "Memento mori, « souviens-toi que tu vas mourir », n'est ni un souhai
   <div class="further-reading">
     <p>📖 Lectures complémentaires</p>
     <ul>
+      <li><a href="/blog/2026/08/30/comment-calculer-son-esperance-de-vie/"><strong>Calculer son espérance de vie : la méthode et ton chiffre</strong></a> — le tableau INSEE par âge et les limites d'une moyenne.</li>
+      <li><a href="/blog/2026/05/06/tikker-watch-alternative-gratuite/"><strong>Tikker Watch : la montre du décompte</strong></a> — et une alternative.</li>
       <li><a href="/blog/2026/05/21/memento-mori-luxembourg/"><strong>Memento Mori au Luxembourg</strong></a> — comment cette philosophie s'applique concrètement au Grand-Duché.</li>
     </ul>
   </div>

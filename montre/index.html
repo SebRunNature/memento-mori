@@ -139,7 +139,6 @@ input[type=number]::placeholder{color:var(--muted)}
 @media(max-width:520px){.results-grid{grid-template-columns:1fr}}
 @media(max-width:520px){
   #donutSection>div{flex-direction:column!important;align-items:center!important;gap:20px!important}
-  #donutCanvas{width:220px!important;height:220px!important}
 }
 .res-block{position:relative;border-radius:var(--radius);overflow:hidden;padding:26px 22px}
 .res-block::before{content:'';position:absolute;top:0;left:0;right:0;height:1px}
@@ -378,6 +377,7 @@ body.embed-mode .embed-attribution{display:flex;align-items:center;justify-conte
   font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
   background:rgba(0,152,98,.12);color:var(--green-lt);
   border:1px solid rgba(0,152,98,.25);padding:2px 9px;border-radius:20px;margin-left:6px}
+.mode-toggle-btn.express .express-badge{background:#fff;border-color:#fff}
 .express-hidden{display:none!important}
 .affiner-banner{background:rgba(0,152,98,.07);border:1px solid rgba(0,152,98,.22);
   border-radius:14px;padding:16px 20px;display:flex;align-items:center;
@@ -596,10 +596,7 @@ body.embed-mode .embed-attribution{display:flex;align-items:center;justify-conte
 <div class="res-block-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/><path d="M12 2C8.5 5 7 8.5 7 12s1.5 7 5 10"/><path d="M12 2c3.5 3 5 6.5 5 10s-1.5 7-5 10"/></svg>Âge biologique</div>
 <div><span class="res-main-num" id="r-bio-age">—</span><span class="res-main-unit">ans</span></div>
 <div id="r-bio-delta-wrap" style="margin-top:8px"></div>
-<div class="res-sub-rows" style="margin-top:10px">
-<div class="res-sub-row"><span class="label">Espérance bio estimée</span><span class="value accent-green" id="r-bio-esperance">— ans</span></div>
-<div class="res-sub-row"><span class="label">Années restantes bio</span><span class="value" id="r-bio-restant">—</span></div>
-</div>
+<p style="margin-top:12px;font-size:.8rem;line-height:1.5;color:var(--muted)">Un indicateur de tendance, séparé de l'espérance de vie : il ne donne pas un second temps restant.</p>
 </div>
 </div><!-- .results-grid -->
 
@@ -621,7 +618,7 @@ body.embed-mode .embed-attribution{display:flex;align-items:center;justify-conte
 <div id="donutSection" style="display:none;margin:0 0 32px">
   <div style="margin-bottom:14px">
     <div style="font-size:1.25rem;font-weight:800;color:var(--text)">Ta vie en un coup d'œil</div>
-    <div style="font-size:.8rem;color:var(--muted);font-weight:600;font-style:italic;margin-top:3px">Semaines vécues · semaines restantes · gain lié à ton mode de vie</div>
+    <div style="font-size:.8rem;color:var(--muted);font-weight:600;font-style:italic;margin-top:3px">Semaines vécues · semaines restantes · effet de tes réponses</div>
   </div>
   <div style="display:flex;align-items:center;justify-content:flex-start;gap:28px;flex-wrap:wrap">
     <!-- DONUT -->
@@ -652,7 +649,7 @@ body.embed-mode .embed-attribution{display:flex;align-items:center;justify-conte
       <div style="display:flex;align-items:flex-start;gap:10px">
         <div id="donut-gain-dot" style="width:11px;height:11px;border-radius:3px;background:#009862;flex-shrink:0;margin-top:4px"></div>
         <div>
-          <div style="font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Mode de vie</div>
+          <div style="font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Effet de tes réponses</div>
           <div id="donut-gain" style="font-size:1.25rem;font-weight:800;color:var(--green-lt);letter-spacing:-.01em">—</div>
           <div id="donut-gain-ans" style="font-size:.75rem;color:var(--muted);font-weight:700;margin-top:1px"></div>
         </div>
@@ -672,7 +669,7 @@ body.embed-mode .embed-attribution{display:flex;align-items:center;justify-conte
 <div id="affinerBanner" style="display:none" class="affiner-banner">
   <div class="affiner-banner-left">
     <div class="affiner-banner-title">🔬 Affiner mon résultat</div>
-    <div class="affiner-banner-sub">Ton score actuel est basé sur <strong>7 facteurs</strong>. Le mode Complet en analyse <strong>20+</strong> pour une précision maximale.</div>
+    <div class="affiner-banner-sub">Ce résultat repose sur les questions du mode express. Le mode Complet ajoute le stress, les liens sociaux, les capacités physiques et le bilan sanguin.</div>
   </div>
   <button class="btn-affiner" onclick="passerEnComplet()">
     Compléter le questionnaire →
@@ -697,6 +694,7 @@ body.embed-mode .embed-attribution{display:flex;align-items:center;justify-conte
 <button class="result-action primary" onclick="openShareModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Partager mes résultats</button>
 <button class="result-action" onclick="printResult()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Imprimer</button>
 <button class="result-action" onclick="saveResultPDF()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Sauvegarder PDF</button>
+<a class="result-action" id="btn-grille" href="/grille/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Ma vie en semaines</a>
 </div>
 
 <!-- NEWSLETTER — plan d'action personnalisé débloqué par email -->
@@ -818,6 +816,8 @@ body.embed-mode .embed-attribution{display:flex;align-items:center;justify-conte
 </footer>
 <script>
 'use strict';
+// Nombre avec une décimale, virgule française (les âges et écarts sont affichés en français).
+const fr1 = x => x.toFixed(1).replace('.', ',');
 const D = {};
 let _mode = 'express'; // 'express' | 'complet'
 
@@ -880,7 +880,7 @@ function calcImc() {
   const wrap = document.getElementById('imcWrap');
   if (!h || !w || h < 140 || w < 40) { wrap.style.display = 'none'; return; }
   const bmi = w / Math.pow(h / 100, 2);
-  document.getElementById('imcNum').textContent = bmi.toFixed(1);
+  document.getElementById('imcNum').textContent = fr1(bmi);
   let cat = '', color = 'var(--green-lt)';
   if (bmi < 18.5)    { cat = 'Maigreur';      color = '#92400e'; }
   else if (bmi < 22) { cat = 'Optimal ✓';     color = 'var(--green-lt)'; }
@@ -950,7 +950,20 @@ function onInput() {
 
 // ── MOTEURS DE CALCUL ──
 
-function baseLifeExpectancy(sexe) { return sexe === 'F' ? 85.9 : 80.3; }
+// Années restantes en moyenne [âge, hommes, femmes].
+// 0 à 65 ans : INSEE, France, 2025 (provisoire), https://www.insee.fr/fr/statistiques/2416631
+// 70 ans et plus : table de mortalité INSEE 2020-2022, publiée par l'INED (l'INSEE ne détaille pas 2025 après 65 ans).
+const LIFE_TABLE = [
+  [0, 80.3, 85.9], [20, 60.9, 66.3], [40, 41.7, 46.7], [60, 23.9, 27.9], [65, 20.0, 23.6],
+  [70, 15.41, 18.79], [75, 11.99, 14.74], [80, 8.84, 10.97], [85, 6.11, 7.67], [90, 4.01, 5.04], [95, 2.68, 3.27], [100, 2.09, 2.23]
+];
+// Espérance de vie de départ : âge actuel + années restantes moyennes, interpolées entre deux âges de la table.
+function baseLifeExpectancy(sexe, age) {
+  const c = sexe === 'F' ? 2 : 1, last = LIFE_TABLE[LIFE_TABLE.length - 1];
+  if (age >= last[0]) return Math.round((age + last[c]) * 10) / 10;
+  const i = LIFE_TABLE.findIndex(x => x[0] > age), a = LIFE_TABLE[i - 1], b = LIFE_TABLE[i];
+  return Math.round((age + a[c] + (b[c] - a[c]) * (age - a[0]) / (b[0] - a[0])) * 10) / 10;
+}
 
 const cap = (v, mn, mx) => Math.max(mn, Math.min(v, mx));
 
@@ -1191,7 +1204,7 @@ function calcBioAge() {
   if (h && w) {
     const bmi = w / Math.pow(h/100, 2);
     const vbmi = bmi<18.5?+1 : bmi<22?-1 : bmi<25?0 : bmi<28?+1 : bmi<32?+2 : +3;
-    obDelta += vbmi; factors.push({l:'IMC', v:cap(vbmi,-1,+3), n:`${bmi.toFixed(1)} kg/m²`});
+    obDelta += vbmi; factors.push({l:'IMC', v:cap(vbmi,-1,+3), n:`${fr1(bmi)} kg/m²`});
   }
   if (waist && D.sexe) {
     const lim = D.sexe==='H' ? 94 : 80;
@@ -1220,8 +1233,12 @@ function calcBioAge() {
   const sportModMap = {'0':+1,'1-3':0,'4-7':-1,'>7':-1.5};
   const sportIntMap = {'0':+1,'1-3':-0.5,'4-6':-1.5,'>6':-0.5};
   const renfoMap = { jamais:+1, occ:0, regulier:-1 };
-  if (D.sport_mod) { const v=cap(sportModMap[D.sport_mod]??0,-1.5,+1); delta+=v; factors.push({l:'Sport modéré',v}); }
-  if (D.sport_int) { const v=cap(sportIntMap[D.sport_int]??0,-1.5,+1); delta+=v; factors.push({l:'Sport intense',v}); }
+  // Heures saisies → tranches. Champ vide = non renseigné, donc non compté ; 0 saisi = aucune activité.
+  const smodH = readNum('sport_mod_h'), sintH = readNum('sport_int_h');
+  const smodC = smodH == null || smodH < 0 ? null : smodH === 0 ? '0' : smodH < 4 ? '1-3' : smodH <= 7 ? '4-7' : '>7';
+  const sintC = sintH == null || sintH < 0 ? null : sintH === 0 ? '0' : sintH < 4 ? '1-3' : sintH <= 6 ? '4-6' : '>6';
+  if (smodC) { const v=cap(sportModMap[smodC]??0,-1.5,+1); delta+=v; factors.push({l:'Sport modéré',v,n:fmtN(smodH,1)+' h/sem'}); }
+  if (sintC) { const v=cap(sportIntMap[sintC]??0,-1.5,+1); delta+=v; factors.push({l:'Sport intense',v,n:fmtN(sintH,1)+' h/sem'}); }
   if (D.renfo)     { const v=cap(renfoMap[D.renfo]??0,-1,+1); delta+=v; factors.push({l:'Renforcement muscu',v}); }
 
   // 10. Alimentation
@@ -1277,7 +1294,7 @@ function calcBioAge() {
 function calcChronoExpectancy() {
   const age = parseFloat(document.getElementById('age').value);
   if (!age || !D.sexe) return null;
-  let base = baseLifeExpectancy(D.sexe);
+  const base = baseLifeExpectancy(D.sexe, age);
   let deltaEV = 0;
   const tobEV  = { non:0, ex:-1, occ:-3, oui:-8, lourd:-12 };
   const alcEV  = { non:0, occ:0, mod:-0.5, eleve:-2, excessif:-5 };
@@ -1324,7 +1341,35 @@ function calcChronoExpectancy() {
   const totalLife = Math.round(Math.max(base + deltaEV, age + 1));
   const yearsLeft = Math.max(totalLife - age, 1);
   const pct = Math.min(Math.round((age / totalLife) * 100), 99);
-  return { totalLife, yearsLeft, pct };
+  return { totalLife, yearsLeft, pct, base };
+}
+
+// Écart (en années) entre l'espérance estimée et l'espérance de départ (INSEE, selon l'âge et le sexe).
+// null quand le résultat est au minimum de l'outil (âge + 1 an) : l'écart n'aurait pas de sens.
+// Résultat enregistré avant décembre 2026 : le départ était l'espérance de vie à la naissance.
+function startLife(chrono) { return chrono.base ?? (D.sexe === 'F' ? 85.9 : 80.3); }
+function lifeGap(age, chrono) {
+  if (chrono.totalLife <= age + 1) return null;
+  const base = startLife(chrono);
+  const gap = Math.round((chrono.totalLife - base) * 10) / 10;
+  return Math.abs(gap) <= 0.5 ? 0 : gap; // un demi-an au plus : simple arrondi de l'espérance affichée
+}
+// Parts de l'anneau « ta vie » : vécu, restant, puis années gagnées (comprises dans le restant)
+// ou perdues (en plus de l'espérance estimée, jusqu'à l'espérance de départ).
+function lifeSegments(age, chrono) {
+  const gap = lifeGap(age, chrono) || 0;
+  const rest = chrono.totalLife - age;
+  const gained = Math.min(Math.max(gap, 0), rest);
+  return [['vecu', age], ['reste', rest - gained], ['gagne', gained], ['perdu', Math.max(-gap, 0)]].filter(x => x[1] > 0);
+}
+function drawLifeRing(segments, gapAngle, colors, arc) {
+  const TAU = Math.PI * 2, total = segments.reduce((t, x) => t + x[1], 0);
+  let from = -Math.PI / 2;
+  segments.forEach(([k, v]) => {
+    const to = from + v / total * TAU;
+    arc(from + gapAngle, to - gapAngle, colors[k], k === 'gagne' || k === 'perdu');
+    from = to;
+  });
 }
 
 function lancerCalcul() {
@@ -1359,23 +1404,20 @@ function afficherResultats(age, bio, chrono) {
 
   document.getElementById('r-bio-age').textContent = bio.bioAge;
   const d = bio.delta;
-  const dStr = (d >= 0 ? '+' : '') + d.toFixed(1) + ' ans';
+  const dStr = (d >= 0 ? '+' : '') + fr1(d) + ' ans';
   let dClass = 'neu', dLabel = dStr + ' — corps aligné';
   if (d < -2)  { dClass='young'; dLabel = dStr + ' — corps plus jeune ✓'; }
   else if (d > 2) { dClass='old'; dLabel = dStr + ' — corps plus vieux'; }
   document.getElementById('r-bio-delta-wrap').innerHTML = `<span class="res-delta ${dClass}">${dLabel}</span>`;
 
-  const bioYearsLeft = Math.max(Math.round(chrono.totalLife - bio.bioAge), 1);
-  const bioTotalEst  = Math.round(bio.bioAge + bioYearsLeft);
-  document.getElementById('r-bio-esperance').textContent = bioTotalEst + ' ans';
-  document.getElementById('r-bio-restant').textContent = '~' + bioYearsLeft + ' ans';
-  document.getElementById('btn-grille') && (document.getElementById('btn-grille').href = '/grille/?age='+age+'&esperance='+chrono.totalLife);
+  document.getElementById('btn-grille').href = '/grille/?age='+age+'&esperance='+chrono.totalLife;
 
   // Bandeau affiner — visible seulement en mode express
   const affinerBanner = document.getElementById('affinerBanner');
   if (affinerBanner) affinerBanner.style.display = _mode === 'express' ? 'flex' : 'none';
 
-  const endDate = new Date();
+  // Le décompte part de l'heure du calcul : recharger la page ne le remet pas à zéro.
+  const endDate = new Date((_resultState && _resultState.timestamp) || Date.now());
   endDate.setFullYear(endDate.getFullYear() + Math.floor(chrono.yearsLeft));
   startCountdown(endDate);
   buildRecos(bio.factors);
@@ -1398,11 +1440,17 @@ function startCountdown(endDate) {
   function tick() {
     const dist = endDate.getTime() - Date.now();
     if (dist < 0) { ['cd-years','cd-days','cd-hours','cd-minutes','cd-seconds'].forEach(id => { document.getElementById(id).textContent='0'; }); return; }
-    document.getElementById('cd-years').textContent   = Math.floor(dist/(1000*60*60*24*365.25)).toLocaleString('fr-FR');
-    document.getElementById('cd-days').textContent    = Math.floor((dist%(1000*60*60*24*365.25))/(1000*60*60*24));
-    document.getElementById('cd-hours').textContent   = Math.floor((dist%(1000*60*60*24))/(1000*60*60));
-    document.getElementById('cd-minutes').textContent = String(Math.floor((dist%(1000*60*60))/(1000*60))).padStart(2,'0');
-    document.getElementById('cd-seconds').textContent = String(Math.floor((dist%(1000*60))/1000)).padStart(2,'0');
+    // Années calendaires pleines, puis jours restants (évite « 27 années 365 jours »)
+    const now = new Date();
+    let years = endDate.getFullYear() - now.getFullYear();
+    const after = n => { const d = new Date(now); d.setFullYear(d.getFullYear() + n); return d; };
+    if (after(years) > endDate) years--;
+    const rest = endDate - after(years);
+    document.getElementById('cd-years').textContent   = years;
+    document.getElementById('cd-days').textContent    = Math.floor(rest/(1000*60*60*24));
+    document.getElementById('cd-hours').textContent   = Math.floor((rest%(1000*60*60*24))/(1000*60*60));
+    document.getElementById('cd-minutes').textContent = String(Math.floor((rest%(1000*60*60))/(1000*60))).padStart(2,'0');
+    document.getElementById('cd-seconds').textContent = String(Math.floor((rest%(1000*60))/1000)).padStart(2,'0');
   }
   tick();
   _countdownInterval = setInterval(tick, 1000);
@@ -1417,6 +1465,9 @@ const RECO_DB = {
   'Friction quotidienne':{ min:-0.5, action:'Identifier et éliminer 1 source de friction récurrente', detail:'Pas toutes. Une seule, la plus fréquente.' },
   'Sommeil (durée)':   { min:-2,   action:'Décaler le coucher de 30 min cette semaine', detail:'Vise 7 à 8 heures par nuit, des horaires réguliers et moins d\'écrans avant de dormir. Voir l\'article sur le sommeil pour ce que les études montrent.' },
   'Sommeil (qualité)': { min:-1.5, action:'Soigner les conditions de sommeil', detail:'Chambre fraîche, sombre et calme, horaires réguliers. Un repère de pratique, dont cet outil ne chiffre pas l\'effet.' },
+  'Sport modéré':      { min:-1.5, action:'Commencer par 10 à 15 min de marche par jour', detail:'L\'OMS (2020) recommande 150 à 300 min d\'activité modérée par semaine aux adultes, et rappelle qu\'un peu vaut mieux que rien.' },
+  'Sport intense':     { min:-1.5, action:'Ajouter une séance plus soutenue par semaine', detail:'L\'OMS (2020) compte 75 à 150 min d\'activité intense par semaine comme équivalentes à 150 à 300 min d\'activité modérée. Demande conseil à ton médecin si tu reprends ou si tu as un facteur de risque cardiovasculaire.' },
+  'Renforcement muscu':{ min:-1,   action:'2 séances de renforcement par semaine', detail:'L\'OMS (2020) recommande du renforcement des principaux groupes musculaires au moins 2 jours par semaine.' },
   'VO₂max':            { min:-5,   action:'Ajouter 2 séances de fractionné/semaine', detail:'Par exemple 30 s d\'effort / 30 s de récupération × 8 répétitions, après échauffement. Demande conseil à un médecin ou à un coach si tu as des facteurs de risque cardiovasculaire.' },
   'VO₂max (estimé)':   { min:-4,   action:'Démarrer 3×/semaine 20 min à allure confortable', detail:'Marche rapide, footing lent ou vélo. Le VO₂max est associé à la survie dans les études d\'observation (Mandsager 2018).' },
   'Grip strength':     { min:-2,   action:'3 séries de farmer\'s carries 2×/semaine', detail:'Porte des charges lourdes sur 20 à 30 m, en augmentant progressivement. La force de préhension est associée à la survie dans les études d\'observation (Leong 2015).' },
@@ -1460,13 +1511,12 @@ function buildDonut(age, chrono, bio) {
   canvas.style.width = SIZE+"px"; canvas.style.height = SIZE+"px";
   const cx=SIZE/2, cy=SIZE/2, r=116, ri=78;
   const mid=(r+ri)/2, lw=r-ri;
-  const SPY=52;
+  const SPY=52.18; // comme /grille/
   const totalSem=Math.round(chrono.totalLife*SPY);
   const vecuesSem=Math.round(age*SPY);
-  const gainAns=-bio.delta;
-  const gainSem=Math.round(Math.abs(bio.delta)*SPY);
+  const gainAns=lifeGap(age,chrono);
+  const gainSem=Math.round(Math.abs(gainAns||0)*SPY);
   const restSem=totalSem-vecuesSem;
-  const START=-Math.PI/2, TAU=Math.PI*2, GAP=0.025;
   ctx.clearRect(0,0,SIZE,SIZE);
   function arc(from,to,color,glow){
     if(to<=from+0.001)return;
@@ -1475,28 +1525,19 @@ function buildDonut(age, chrono, bio) {
     ctx.strokeStyle=color;ctx.lineWidth=lw;ctx.lineCap="butt";ctx.stroke();
     ctx.shadowBlur=0;ctx.shadowColor="transparent";
   }
-  const ratioVecues=vecuesSem/totalSem;
-  const endVecues=START+ratioVecues*TAU-GAP;
-  arc(START,endVecues,"#d97706",false);
-  if(gainAns>0){
-    const rg=gainSem/totalSem, sg=endVecues+GAP*2, eg=sg+rg*TAU-GAP;
-    arc(sg,eg,"#009862",true);
-    if(eg+GAP*2<START+TAU-GAP)arc(eg+GAP*2,START+TAU-GAP,"#d4d4d8",false);
-  }else if(gainAns<0){
-    const rr=Math.max(0,(restSem-gainSem)/totalSem);
-    const er=endVecues+GAP*2+rr*TAU-GAP;
-    arc(endVecues+GAP*2,er,"#d4d4d8",false);
-    if(er+GAP*2<START+TAU-GAP)arc(er+GAP*2,START+TAU-GAP,"#e05555",true);
-  }else{arc(endVecues+GAP*2,START+TAU-GAP,"#d4d4d8",false);}
+  drawLifeRing(lifeSegments(age,chrono),0.0125,{vecu:"#d97706",reste:"#d4d4d8",gagne:"#009862",perdu:"#e05555"},arc);
   document.getElementById("donut-age").textContent=age;
   document.getElementById("donut-vecues").textContent=vecuesSem.toLocaleString("fr-FR")+" sem.";
   document.getElementById("donut-restantes").textContent=restSem.toLocaleString("fr-FR")+" sem.";
   const gEl=document.getElementById("donut-gain");
   const gAEl=document.getElementById("donut-gain-ans");
   const gDEl=document.getElementById("donut-gain-dot");
-  if(gainAns>0){gEl.textContent="+"+gainSem+" sem.";gEl.style.color="var(--green-lt)";gAEl.textContent="soit +"+gainAns.toFixed(1)+" ans gagnés ✓";gDEl.style.background="#009862";}
-  else if(gainAns<0){gEl.textContent=gainSem+" sem. perdues";gEl.style.color="#dc2626";gAEl.textContent="soit "+gainAns.toFixed(1)+" ans";gDEl.style.background="#e05555";}
-  else{gEl.textContent="Neutre";gEl.style.color="var(--muted)";gAEl.textContent="âge bio = âge chrono";gDEl.style.background="#d4d4d8";}
+  const vs=" par rapport à l'espérance de départ ("+fr1(startLife(chrono))+" ans)";
+  const an=x=>fr1(x)+(x>=2?" ans":" an");
+  if(gainAns===null){gEl.textContent="Non calculé";gEl.style.color="var(--muted)";gAEl.textContent="l'outil affiche ici son minimum : ton âge plus un an";gDEl.style.background="#d4d4d8";}
+  else if(gainAns>0){gEl.textContent="+"+gainSem.toLocaleString("fr-FR")+" sem.";gEl.style.color="var(--green-lt)";gAEl.textContent="soit +"+an(gainAns)+vs;gDEl.style.background="#009862";}
+  else if(gainAns<0){gEl.textContent="−"+gainSem.toLocaleString("fr-FR")+" sem.";gEl.style.color="#dc2626";gAEl.textContent="soit −"+an(-gainAns)+vs;gDEl.style.background="#e05555";}
+  else{gEl.textContent="Neutre";gEl.style.color="var(--muted)";gAEl.textContent="égale à l'espérance de départ";gDEl.style.background="#d4d4d8";}
   document.getElementById("donut-esperance").textContent=chrono.totalLife+" ans";
   const wrap=canvas.parentElement;
   if(wrap){wrap.style.width=SIZE+"px";wrap.style.height=SIZE+"px";}
@@ -1569,7 +1610,7 @@ function renderHistory(history) {
     const curr = history[0];
     const prev = history[1];
     const diffDelta = curr.delta - prev.delta;
-    const diffAbs   = Math.abs(diffDelta).toFixed(1);
+    const diffAbs   = fr1(Math.abs(diffDelta));
     const daysBetween = Math.round((new Date(curr.date) - new Date(prev.date)) / (1000*60*60*24));
 
     msgEl.className = diffDelta <= -0.5
@@ -1599,7 +1640,7 @@ function renderHistory(history) {
       <span class="histo-row-date">${dateStr}</span>
       <span class="histo-row-age">${e.age} ans</span>
       <span class="histo-row-bio ${dClass}">${e.bioAge} ans bio</span>
-      <span class="histo-row-delta ${dClass}">${dSign}${e.delta.toFixed(1)} ans</span>
+      <span class="histo-row-delta ${dClass}">${dSign}${fr1(e.delta)} ans</span>
     `;
     listEl.appendChild(row);
   });
@@ -1710,7 +1751,7 @@ function drawHistoChart(history) {
 function buildRecos(factors) {
   if (!factors) return;
   // Facteurs négatifs triés par impact décroissant
-  let sorted = factors.filter(f => f.v > 0).sort((a,b) => b.v - a.v).slice(0,3);
+  let sorted = factors.filter(f => f.v > 0 && RECO_DB[f.l]).sort((a,b) => b.v - a.v).slice(0,3);
 
   // Si moins de 3, compléter avec des recos génériques universelles
   const generics = [
@@ -1793,11 +1834,11 @@ function drawShareCanvas() {
   canvas.width = W; canvas.height = H;
   if (!_resultState) return;
   const { age, bio, chrono } = _resultState;
-  const SPY = 52;
+  const SPY = 52.18; // comme /grille/
   const totalSem  = Math.round(chrono.totalLife * SPY);
   const vecueSem  = Math.round(age * SPY);
-  const gainAns   = -bio.delta;
-  const gainSem   = Math.round(Math.abs(bio.delta) * SPY);
+  const gainAns   = lifeGap(age, chrono);
+  const gainSem   = Math.round(Math.abs(gainAns || 0) * SPY);
   const restSem   = totalSem - vecueSem;
 
   // ── FOND ──
@@ -1831,9 +1872,6 @@ function drawShareCanvas() {
   // ── DONUT (colonne gauche) ──
   const dcx = 296, dcy = 496, dr = 200, dri = 132;
   const dmid = (dr+dri)/2, dlw = dr-dri;
-  const START = -Math.PI/2, TAU = Math.PI*2, GAP = 0.022;
-  const rv = vecueSem/totalSem;
-  const endV = START + rv*TAU - GAP;
 
   function arc(from, to, color, glow) {
     if (to <= from+0.001) return;
@@ -1842,19 +1880,7 @@ function drawShareCanvas() {
     ctx.strokeStyle=color; ctx.lineWidth=dlw; ctx.lineCap='butt'; ctx.stroke();
     ctx.shadowBlur=0; ctx.shadowColor='transparent';
   }
-  arc(START, endV, '#d97706', false);
-  if (gainAns > 0) {
-    const rg=gainSem/totalSem, sg=endV+GAP*2, eg=sg+rg*TAU-GAP;
-    arc(sg, eg, '#009862', true);
-    if (eg+GAP*2 < START+TAU-GAP) arc(eg+GAP*2, START+TAU-GAP, '#e4e4e7', false);
-  } else if (gainAns < 0) {
-    const rr=Math.max(0,(restSem-gainSem)/totalSem);
-    const er=endV+GAP*2+rr*TAU-GAP;
-    arc(endV+GAP*2, er, '#e4e4e7', false);
-    if (er+GAP*2 < START+TAU-GAP) arc(er+GAP*2, START+TAU-GAP, '#dc2626', true);
-  } else {
-    arc(endV+GAP*2, START+TAU-GAP, '#e4e4e7', false);
-  }
+  drawLifeRing(lifeSegments(age, chrono), 0.011, { vecu:'#d97706', reste:'#e4e4e7', gagne:'#009862', perdu:'#dc2626' }, arc);
 
   // Centre donut
   ctx.fillStyle = '#71717a'; ctx.font = '700 20px Inter, system-ui, sans-serif';
@@ -1868,9 +1894,9 @@ function drawShareCanvas() {
   // Légende donut
   const legItems = [
     { color:'#d97706', label:'Semaines vécues', val: vecueSem.toLocaleString('fr-FR') + ' sem.' },
-    { color: gainAns>=0?'#009862':'#dc2626',
-      label: gainAns>=0?'Gagné — mode de vie':'Perdu — mode de vie',
-      val: (gainAns>=0?'+':'-') + gainSem + ' sem.' },
+    ...(gainAns === null ? [] : [{ color: gainAns>=0?'#009862':'#dc2626',
+      label: 'Effet de tes réponses',
+      val: (gainAns>=0?'+':'−') + gainSem.toLocaleString('fr-FR') + ' sem.' }]),
     { color:'#a1a1aa', label:'Semaines restantes', val: restSem.toLocaleString('fr-FR') + ' sem.' },
   ];
   let ly = 730;
@@ -1899,8 +1925,9 @@ function drawShareCanvas() {
   ctx.fillText('ÂGE CHRONOLOGIQUE', rx, 220);
   ctx.fillStyle = '#d97706'; ctx.font = '800 128px Inter, system-ui, sans-serif';
   ctx.fillText(age, rx, 360);
+  const ageW = ctx.measureText(age).width;
   ctx.fillStyle = '#71717a'; ctx.font = '500 22px Inter, system-ui, sans-serif';
-  ctx.fillText('ans', rx + String(age).length*77, 340);
+  ctx.fillText('ans', rx + ageW + 12, 340);
 
   // Infos chrono
   const rows = [
@@ -1938,14 +1965,15 @@ function drawShareCanvas() {
   ry += 14;
   ctx.fillStyle = '#047857'; ctx.font = '800 128px Inter, system-ui, sans-serif';
   ctx.fillText(bio.bioAge, rx, ry+110);
+  const bioW = ctx.measureText(bio.bioAge).width;
   ctx.fillStyle = '#71717a'; ctx.font = '500 22px Inter, system-ui, sans-serif';
-  ctx.fillText('ans', rx + String(bio.bioAge).length*77, ry+90);
+  ctx.fillText('ans', rx + bioW + 12, ry+90);
   ry += 136;
   const dSign = bio.delta <= 0 ? '' : '+';
   const dColor = bio.delta < 0 ? '#047857' : bio.delta > 0 ? '#dc2626' : '#71717a';
   ctx.fillStyle = dColor; ctx.font = '700 22px Inter, system-ui, sans-serif';
   ctx.textAlign = 'left';
-  const dLabel = dSign + bio.delta.toFixed(1) + ' ans — ' + (bio.delta < 0 ? 'corps plus jeune ✓' : bio.delta > 0 ? 'corps plus vieux' : 'aligné');
+  const dLabel = dSign + fr1(bio.delta) + ' ans — ' + (bio.delta < 0 ? 'corps plus jeune ✓' : bio.delta > 0 ? 'corps plus vieux' : 'aligné');
   ctx.fillText(dLabel, rx, ry);
 
   // ── FOOTER ──
@@ -1959,7 +1987,7 @@ function drawShareCanvas() {
   _drawQR(ctx, W-56-120, 930);
   ctx.fillStyle = '#71717a'; ctx.font = '600 16px Inter, system-ui, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('Fais ton calcul', W-56-60, 1062);
+  ctx.fillText('Fais ton calcul', W-56-60, 1074);
 }
 
 function _rrect(ctx, x, y, w, h, r) {
@@ -1975,26 +2003,16 @@ function _rrect(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
+// QR code de https://montre-de-vie.com/montre/ (29×29 modules, correction M)
+const QR_MONTRE = ['11111110011011110110001111111','10000010101110010110001000001','10111010111000101001101011101','10111010100110110101101011101','10111010011111110111001011101','10000010011101101100101000001','11111110101010101010101111111','00000000101111000000100000000','10000010100110110100011001110','00011000001000100111010110110','11000110101010000000110010000','01111100001000111000001111000','11010011010111101010101000001','00000101110111100111101110011','01011010101101111100000001100','10100001000101110001011100101','01100110100000100100110001100','10011100110000010111101110111','11110010110101110101000001001','10101101100110101000110100000','10111010010100010101111110111','00000000111111010110100011000','11111110011111110101101011100','10000010000101010000100010010','10111010001011010001111111011','10111010001100011111010001101','10111010001011110101011111110','10000010001110000010011111101','11111110111001011101010100100'];
 function _drawQR(ctx, x, y) {
-  const size = 120, cell = size/10;
-  const pat = [
-    [1,1,1,0,1,0,1,1,1],
-    [1,0,1,0,0,0,1,0,1],
-    [1,0,1,1,0,1,1,0,1],
-    [0,0,0,1,1,0,0,0,0],
-    [1,1,0,0,1,0,0,1,1],
-    [0,0,0,1,0,1,0,0,0],
-    [1,0,1,0,1,0,1,0,1],
-    [1,0,1,0,0,0,1,0,1],
-    [1,1,1,0,1,0,1,1,1],
-  ];
-  ctx.fillStyle = '#f4f4f5';
-  ctx.fillRect(x-4, y-4, size+8, size+8);
+  const cell = 4, size = cell * QR_MONTRE.length;
+  const ox = x + (120 - size) / 2, oy = y + (120 - size) / 2;
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(ox - 4*cell, oy - 4*cell, size + 8*cell, size + 8*cell);
   ctx.fillStyle = '#18181b';
-  pat.forEach((row, r) => {
-    row.forEach((v, c) => {
-      if (v) ctx.fillRect(x + c*cell + 2, y + r*cell + 2, cell-1, cell-1);
-    });
+  QR_MONTRE.forEach((row, r) => {
+    for (let c = 0; c < row.length; c++) if (row[c] === '1') ctx.fillRect(ox + c*cell, oy + r*cell, cell, cell);
   });
 }
 
@@ -2009,7 +2027,7 @@ function downloadShareImage() {
 function copyShareText() {
   if (!_resultState) return;
   const { age, bio, chrono } = _resultState;
-  const txt = `🕐 Montre de Vie\n\nÂge chronologique : ${age} ans\nEspérance estimée : ${chrono.totalLife} ans\nAnnées restantes : ~${chrono.yearsLeft} ans\n\nÂge biologique : ${bio.bioAge} ans (${bio.delta >= 0 ? '+' : ''}${bio.delta.toFixed(1)} ans)\n\nmontre-de-vie.com`;
+  const txt = `🕐 Montre de Vie\n\nÂge chronologique : ${age} ans\nEspérance estimée : ${chrono.totalLife} ans\nAnnées restantes : ~${chrono.yearsLeft} ans\n\nÂge biologique : ${bio.bioAge} ans (${bio.delta >= 0 ? '+' : ''}${fr1(bio.delta)} ans)\n\nmontre-de-vie.com`;
   navigator.clipboard.writeText(txt).then(() => showToast('✓ Texte copié'));
 }
 
@@ -2085,7 +2103,7 @@ function saveResultPDF() {
   const dSign = bio.delta >= 0 ? '+' : '';
   doc.setFont('helvetica','bold');
   if (bio.delta < 0) doc.setTextColor(0,152,98); else if (bio.delta > 0) doc.setTextColor(180,60,60);
-  doc.text(dSign+bio.delta.toFixed(1)+' ans', 100, y); doc.setTextColor(40,40,40); y+=14;
+  doc.text(dSign+fr1(bio.delta)+' ans', 100, y); doc.setTextColor(40,40,40); y+=14;
   doc.setFont('helvetica','italic'); doc.setFontSize(9); doc.setTextColor(100,100,100);
   const interp = bio.delta < -2 ? 'Ton corps est plus jeune que ton âge réel. Continue.'
     : bio.delta > 2 ? 'Ton corps vieillit plus vite que prévu. Des leviers sont à activer.'
@@ -2162,6 +2180,9 @@ function initNewsletterForm() {
 // ── PDF PLAN D'ACTION (premium) ──
 // Étapes concrètes par facteur (3 max, courtes) — uniquement pour le PDF.
 const PDF_STEPS = {
+  'Sport modéré': ['Choisis un trajet ou un moment fixe : après le déjeuner, par exemple.', 'Commence par 10 min, puis ajoute 5 min par semaine.', 'Marche rapide, vélo ou natation : prends ce que tu tiendras.'],
+  'Sport intense': ['Garde une base d\'activité modérée avant d\'ajouter de l\'intensité.', 'Une seule séance par semaine pour commencer, après 10 min d\'échauffement.', 'Laisse au moins un jour facile après cette séance.'],
+  'Renforcement muscu': ['Choisis 4 mouvements simples : squat, pompe contre un mur, gainage, montée sur la pointe des pieds.', 'Fais 2 séries de chaque, 2 jours non consécutifs par semaine.', 'Ajoute des répétitions avant d\'ajouter du poids.'],
   'Tabac': ['Fixe une date d\'arrêt dans les 14 jours et préviens un proche.', 'Parle à ton médecin ou à ton pharmacien des aides à l\'arrêt : substituts nicotiniques, accompagnement.', 'Remplace le geste : verre d\'eau, marche de 5 min, respiration lente.'],
   'Anxiété chronique': ['Matin et soir : 5 min, inspire 5 s, expire 5 s.', 'Accroche-la à un rituel fixe (café, brossage de dents) pour tenir dans la durée.', 'Note ton niveau de tension (0 à 10) avant et après pendant 2 semaines.'],
   'Friction quotidienne': ['Liste ce qui t\'agace ou t\'épuise chaque semaine, sans filtrer.', 'Choisis la source la plus fréquente, pas la plus grosse.', 'Supprime-la, délègue-la ou automatise-la ce mois-ci, puis mesure le soulagement.'],
@@ -2246,10 +2267,10 @@ function saveResultPDFPremium() {
   const interp = delta < -2
     ? 'Ton corps vieillit plus lentement que ton calendrier : tes habitudes travaillent pour toi. L\'objectif est de consolider.'
     : delta > 2
-      ? 'Ton corps vieillit plus vite que ton calendrier. Bonne nouvelle : c\'est en grande partie réversible, et c\'est précisément l\'objet de ce plan.'
+      ? 'Ton âge biologique estimé dépasse ton âge réel. Ce plan part des facteurs qui pèsent le plus dans les règles de l\'outil.'
       : 'Ton âge biologique est proche de ton âge réel : quelques leviers ciblés peuvent te faire passer du bon côté.';
   font('normal', 10, INK);
-  const sumL = wrap('Espérance de vie estimée : ' + chrono.totalLife + ' ans. Écart entre âge biologique et âge réel : ' + dSign + delta.toFixed(1) + ' an(s). ' + interp, CW);
+  const sumL = wrap('Espérance de vie estimée : ' + chrono.totalLife + ' ans. Écart entre âge biologique et âge réel : ' + dSign + fr1(delta) + ' an(s). ' + interp, CW);
   doc.text(sumL, M, y); y += sumL.length * LH(10) + 8;
 
   const heading = txt => {
@@ -2260,10 +2281,11 @@ function saveResultPDFPremium() {
 
   // ── Priorités ──
   const recos = (_lastRecos && _lastRecos.length ? _lastRecos : []).filter(f => RECO_DB[f.l]).slice(0, 3);
-  heading('Tes ' + (recos.length || 3) + ' priorités');
+  heading(recos.length === 1 ? 'Ta priorité' : recos.length ? 'Tes ' + recos.length + ' priorités' : 'Tes priorités');
   if (recos.length === 0) {
     font('normal', 10, MUTED);
-    T('Pas assez de données pour un plan personnalisé. Relance le calcul en mode Complet.', M, y); y += 10;
+    const noL = wrap('Aucun facteur de tes réponses n\'ajoute d\'années à ton âge biologique dans les règles de l\'outil, donc pas de levier prioritaire à proposer. Garde tes habitudes et refais le test dans 4 à 6 semaines.', CW);
+    doc.text(noL, M, y); y += noL.length * LH(10) + 6;
   } else {
     font('normal', 9.5, MUTED);
     const introL = wrap('Classées par impact estimé sur ton âge biologique. Une à la fois : la régularité compte plus que l\'intensité.', CW);
@@ -2477,7 +2499,7 @@ function updateBioLive() {
   document.getElementById('blc-age').textContent = bio.bioAge;
   const d = bio.delta;
   const dEl = document.getElementById('blc-delta');
-  const dStr = (d >= 0 ? '+' : '') + d.toFixed(1) + ' ans';
+  const dStr = (d >= 0 ? '+' : '') + fr1(d) + ' ans';
   dEl.textContent = dStr;
   dEl.className = 'bio-live-delta ' + (d < -1 ? 'young' : d > 1 ? 'old' : 'neu');
 
@@ -2495,6 +2517,7 @@ function dismissBioLive() {
 // Masquer la carte bio live au lancement + reset flag
 const _origLancer = lancerCalcul;
 lancerCalcul = function() {
+  if (_bioLiveTimeout) clearTimeout(_bioLiveTimeout); // sinon la carte peut réapparaître sur les résultats
   dismissBioLive();
   _bioLiveDismissed = false;
   _origLancer();

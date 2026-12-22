@@ -950,7 +950,20 @@ function onInput() {
 
 // ── MOTEURS DE CALCUL ──
 
-function baseLifeExpectancy(sexe) { return sexe === 'F' ? 85.9 : 80.3; }
+// Années restantes en moyenne [âge, hommes, femmes].
+// 0 à 65 ans : INSEE, France, 2025 (provisoire), https://www.insee.fr/fr/statistiques/2416631
+// 70 ans et plus : table de mortalité INSEE 2020-2022, publiée par l'INED (l'INSEE ne détaille pas 2025 après 65 ans).
+const LIFE_TABLE = [
+  [0, 80.3, 85.9], [20, 60.9, 66.3], [40, 41.7, 46.7], [60, 23.9, 27.9], [65, 20.0, 23.6],
+  [70, 15.41, 18.79], [75, 11.99, 14.74], [80, 8.84, 10.97], [85, 6.11, 7.67], [90, 4.01, 5.04], [95, 2.68, 3.27], [100, 2.09, 2.23]
+];
+// Espérance de vie de départ : âge actuel + années restantes moyennes, interpolées entre deux âges de la table.
+function baseLifeExpectancy(sexe, age) {
+  const c = sexe === 'F' ? 2 : 1, last = LIFE_TABLE[LIFE_TABLE.length - 1];
+  if (age >= last[0]) return Math.round((age + last[c]) * 10) / 10;
+  const i = LIFE_TABLE.findIndex(x => x[0] > age), a = LIFE_TABLE[i - 1], b = LIFE_TABLE[i];
+  return Math.round((age + a[c] + (b[c] - a[c]) * (age - a[0]) / (b[0] - a[0])) * 10) / 10;
+}
 
 const cap = (v, mn, mx) => Math.max(mn, Math.min(v, mx));
 
@@ -1220,8 +1233,12 @@ function calcBioAge() {
   const sportModMap = {'0':+1,'1-3':0,'4-7':-1,'>7':-1.5};
   const sportIntMap = {'0':+1,'1-3':-0.5,'4-6':-1.5,'>6':-0.5};
   const renfoMap = { jamais:+1, occ:0, regulier:-1 };
-  if (D.sport_mod) { const v=cap(sportModMap[D.sport_mod]??0,-1.5,+1); delta+=v; factors.push({l:'Sport modéré',v}); }
-  if (D.sport_int) { const v=cap(sportIntMap[D.sport_int]??0,-1.5,+1); delta+=v; factors.push({l:'Sport intense',v}); }
+  // Heures saisies → tranches. Champ vide = non renseigné, donc non compté ; 0 saisi = aucune activité.
+  const smodH = readNum('sport_mod_h'), sintH = readNum('sport_int_h');
+  const smodC = smodH == null || smodH < 0 ? null : smodH === 0 ? '0' : smodH < 4 ? '1-3' : smodH <= 7 ? '4-7' : '>7';
+  const sintC = sintH == null || sintH < 0 ? null : sintH === 0 ? '0' : sintH < 4 ? '1-3' : sintH <= 6 ? '4-6' : '>6';
+  if (smodC) { const v=cap(sportModMap[smodC]??0,-1.5,+1); delta+=v; factors.push({l:'Sport modéré',v,n:fmtN(smodH,1)+' h/sem'}); }
+  if (sintC) { const v=cap(sportIntMap[sintC]??0,-1.5,+1); delta+=v; factors.push({l:'Sport intense',v,n:fmtN(sintH,1)+' h/sem'}); }
   if (D.renfo)     { const v=cap(renfoMap[D.renfo]??0,-1,+1); delta+=v; factors.push({l:'Renforcement muscu',v}); }
 
   // 10. Alimentation
@@ -1277,7 +1294,7 @@ function calcBioAge() {
 function calcChronoExpectancy() {
   const age = parseFloat(document.getElementById('age').value);
   if (!age || !D.sexe) return null;
-  let base = baseLifeExpectancy(D.sexe);
+  const base = baseLifeExpectancy(D.sexe, age);
   let deltaEV = 0;
   const tobEV  = { non:0, ex:-1, occ:-3, oui:-8, lourd:-12 };
   const alcEV  = { non:0, occ:0, mod:-0.5, eleve:-2, excessif:-5 };
@@ -1327,13 +1344,15 @@ function calcChronoExpectancy() {
   return { totalLife, yearsLeft, pct, base };
 }
 
-// Écart (en années) entre l'espérance estimée et l'espérance de départ (INSEE, selon le sexe).
+// Écart (en années) entre l'espérance estimée et l'espérance de départ (INSEE, selon l'âge et le sexe).
 // null quand le résultat est au minimum de l'outil (âge + 1 an) : l'écart n'aurait pas de sens.
+// Résultat enregistré avant décembre 2026 : le départ était l'espérance de vie à la naissance.
+function startLife(chrono) { return chrono.base ?? (D.sexe === 'F' ? 85.9 : 80.3); }
 function lifeGap(age, chrono) {
   if (chrono.totalLife <= age + 1) return null;
-  const base = chrono.base ?? baseLifeExpectancy(D.sexe);
+  const base = startLife(chrono);
   const gap = Math.round((chrono.totalLife - base) * 10) / 10;
-  return Math.abs(gap) < 0.5 ? 0 : gap; // moins d'un demi-an : simple arrondi de l'espérance affichée
+  return Math.abs(gap) <= 0.5 ? 0 : gap; // un demi-an au plus : simple arrondi de l'espérance affichée
 }
 // Parts de l'anneau « ta vie » : vécu, restant, puis années gagnées (comprises dans le restant)
 // ou perdues (en plus de l'espérance estimée, jusqu'à l'espérance de départ).
@@ -1446,6 +1465,9 @@ const RECO_DB = {
   'Friction quotidienne':{ min:-0.5, action:'Identifier et éliminer 1 source de friction récurrente', detail:'Pas toutes. Une seule, la plus fréquente.' },
   'Sommeil (durée)':   { min:-2,   action:'Décaler le coucher de 30 min cette semaine', detail:'Vise 7 à 8 heures par nuit, des horaires réguliers et moins d\'écrans avant de dormir. Voir l\'article sur le sommeil pour ce que les études montrent.' },
   'Sommeil (qualité)': { min:-1.5, action:'Soigner les conditions de sommeil', detail:'Chambre fraîche, sombre et calme, horaires réguliers. Un repère de pratique, dont cet outil ne chiffre pas l\'effet.' },
+  'Sport modéré':      { min:-1.5, action:'Commencer par 10 à 15 min de marche par jour', detail:'L\'OMS (2020) recommande 150 à 300 min d\'activité modérée par semaine aux adultes, et rappelle qu\'un peu vaut mieux que rien.' },
+  'Sport intense':     { min:-1.5, action:'Ajouter une séance plus soutenue par semaine', detail:'L\'OMS (2020) compte 75 à 150 min d\'activité intense par semaine comme équivalentes à 150 à 300 min d\'activité modérée. Demande conseil à ton médecin si tu reprends ou si tu as un facteur de risque cardiovasculaire.' },
+  'Renforcement muscu':{ min:-1,   action:'2 séances de renforcement par semaine', detail:'L\'OMS (2020) recommande du renforcement des principaux groupes musculaires au moins 2 jours par semaine.' },
   'VO₂max':            { min:-5,   action:'Ajouter 2 séances de fractionné/semaine', detail:'Par exemple 30 s d\'effort / 30 s de récupération × 8 répétitions, après échauffement. Demande conseil à un médecin ou à un coach si tu as des facteurs de risque cardiovasculaire.' },
   'VO₂max (estimé)':   { min:-4,   action:'Démarrer 3×/semaine 20 min à allure confortable', detail:'Marche rapide, footing lent ou vélo. Le VO₂max est associé à la survie dans les études d\'observation (Mandsager 2018).' },
   'Grip strength':     { min:-2,   action:'3 séries de farmer\'s carries 2×/semaine', detail:'Porte des charges lourdes sur 20 à 30 m, en augmentant progressivement. La force de préhension est associée à la survie dans les études d\'observation (Leong 2015).' },
@@ -1510,7 +1532,7 @@ function buildDonut(age, chrono, bio) {
   const gEl=document.getElementById("donut-gain");
   const gAEl=document.getElementById("donut-gain-ans");
   const gDEl=document.getElementById("donut-gain-dot");
-  const vs=" par rapport à l'espérance de départ ("+fr1(chrono.base??baseLifeExpectancy(D.sexe))+" ans)";
+  const vs=" par rapport à l'espérance de départ ("+fr1(startLife(chrono))+" ans)";
   const an=x=>fr1(x)+(x>=2?" ans":" an");
   if(gainAns===null){gEl.textContent="Non calculé";gEl.style.color="var(--muted)";gAEl.textContent="l'outil affiche ici son minimum : ton âge plus un an";gDEl.style.background="#d4d4d8";}
   else if(gainAns>0){gEl.textContent="+"+gainSem.toLocaleString("fr-FR")+" sem.";gEl.style.color="var(--green-lt)";gAEl.textContent="soit +"+an(gainAns)+vs;gDEl.style.background="#009862";}
@@ -1729,7 +1751,7 @@ function drawHistoChart(history) {
 function buildRecos(factors) {
   if (!factors) return;
   // Facteurs négatifs triés par impact décroissant
-  let sorted = factors.filter(f => f.v > 0).sort((a,b) => b.v - a.v).slice(0,3);
+  let sorted = factors.filter(f => f.v > 0 && RECO_DB[f.l]).sort((a,b) => b.v - a.v).slice(0,3);
 
   // Si moins de 3, compléter avec des recos génériques universelles
   const generics = [
@@ -2158,6 +2180,9 @@ function initNewsletterForm() {
 // ── PDF PLAN D'ACTION (premium) ──
 // Étapes concrètes par facteur (3 max, courtes) — uniquement pour le PDF.
 const PDF_STEPS = {
+  'Sport modéré': ['Choisis un trajet ou un moment fixe : après le déjeuner, par exemple.', 'Commence par 10 min, puis ajoute 5 min par semaine.', 'Marche rapide, vélo ou natation : prends ce que tu tiendras.'],
+  'Sport intense': ['Garde une base d\'activité modérée avant d\'ajouter de l\'intensité.', 'Une seule séance par semaine pour commencer, après 10 min d\'échauffement.', 'Laisse au moins un jour facile après cette séance.'],
+  'Renforcement muscu': ['Choisis 4 mouvements simples : squat, pompe contre un mur, gainage, montée sur la pointe des pieds.', 'Fais 2 séries de chaque, 2 jours non consécutifs par semaine.', 'Ajoute des répétitions avant d\'ajouter du poids.'],
   'Tabac': ['Fixe une date d\'arrêt dans les 14 jours et préviens un proche.', 'Parle à ton médecin ou à ton pharmacien des aides à l\'arrêt : substituts nicotiniques, accompagnement.', 'Remplace le geste : verre d\'eau, marche de 5 min, respiration lente.'],
   'Anxiété chronique': ['Matin et soir : 5 min, inspire 5 s, expire 5 s.', 'Accroche-la à un rituel fixe (café, brossage de dents) pour tenir dans la durée.', 'Note ton niveau de tension (0 à 10) avant et après pendant 2 semaines.'],
   'Friction quotidienne': ['Liste ce qui t\'agace ou t\'épuise chaque semaine, sans filtrer.', 'Choisis la source la plus fréquente, pas la plus grosse.', 'Supprime-la, délègue-la ou automatise-la ce mois-ci, puis mesure le soulagement.'],

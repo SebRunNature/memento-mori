@@ -100,7 +100,7 @@ last_modified_at: 2026-11-11
     <div class="algo-num">1</div>
     <div class="algo-content">
       <span class="algo-title">Espérance de vie de départ</span>
-      <span class="algo-body">Le point de départ est une valeur fixe selon le sexe : <strong>80,3 ans pour un homme et 85,9 ans pour une femme</strong>, soit les valeurs de l'INSEE pour la France en 2025 (données provisoires). Il n'y a pas de table par âge ni par pays : le même point de départ s'applique à tous les âges et à tous les pays. Le résultat ne peut pas être inférieur à ton âge plus un an.</span>
+      <span class="algo-body">Le point de départ dépend de ton <strong>âge</strong> et de ton <strong>sexe</strong> : ton âge, plus le nombre d'années qu'il reste en moyenne à cet âge. À 47 ans, cela donne 82,5 ans pour un homme et 87,1 ans pour une femme. Jusqu'à 65 ans, les valeurs sont celles de l'<a href="https://www.insee.fr/fr/statistiques/2416631" target="_blank" rel="noopener">INSEE pour la France en 2025</a> (données provisoires). À partir de 70 ans, ce sont celles de la table de mortalité INSEE 2020-2022, <a href="https://www.ined.fr/en/everything_about_population/data/france/deaths-causes-mortality/mortality-tables" target="_blank" rel="noopener">publiée par l'INED</a>. Entre deux âges de ces tables, la valeur est interpolée. Il n'y a pas de table par pays. Le résultat ne peut pas être inférieur à ton âge plus un an.</span>
     </div>
   </div>
   <div class="algo-step">
@@ -208,7 +208,7 @@ last_modified_at: 2026-11-11
     </tr>
   </tbody>
 </table>
-<p class="prose"><strong>Le sport dans le calcul.</strong> Les heures de sport déclarées ajoutent 0,8 an par heure hebdomadaire de sport modéré et 1,5 an par heure de sport intense à l'espérance de vie estimée, avec un <strong>plafond de 3 ans</strong>. Ce plafond reprend l'ordre de grandeur des études d'observation (environ 3 ans de plus pour les coureurs que pour les non-coureurs, Lee et al. 2014 et 2017). C'est une règle d'estimation de l'outil, pas un résultat d'étude, et pas une promesse individuelle.</p>
+<p class="prose"><strong>Le sport dans le calcul.</strong> Les heures de sport déclarées ajoutent 0,8 an par heure hebdomadaire de sport modéré et 1,5 an par heure de sport intense à l'espérance de vie estimée, avec un <strong>plafond de 3 ans</strong>. Ce plafond reprend l'ordre de grandeur des études d'observation (environ 3 ans de plus pour les coureurs que pour les non-coureurs, Lee et al. 2014 et 2017). C'est une règle d'estimation de l'outil, pas un résultat d'étude, et pas une promesse individuelle. Elles comptent aussi dans l'âge biologique, par tranches. Sport modéré : 0 h, +1 an ; moins de 4 h, 0 ; 4 à 7 h, −1 an ; plus de 7 h, −1,5 an. Sport intense : 0 h, +1 an ; moins de 4 h, −0,5 an ; 4 à 6 h, −1,5 an ; plus de 6 h, −0,5 an. Un champ laissé vide n'est pas compté.</p>
 
 
 <!-- ══ LE SCORE ══ -->
@@ -337,8 +337,13 @@ last_modified_at: 2026-11-11
     </tr>
     <tr>
       <td>Décembre 2026</td>
-      <td>Page de résultats : l'effet de tes réponses est affiché en écart avec l'espérance de vie de départ ; les lignes « espérance bio » et « années restantes bio » sont retirées. Les règles de calcul ne changent pas</td>
+      <td>Page de résultats : l'effet de tes réponses est affiché en écart avec l'espérance de vie de départ ; les lignes « espérance bio » et « années restantes bio » sont retirées</td>
       <td>L'écart d'âge biologique était affiché comme des semaines de vie gagnées ou perdues, ce qui contredisait l'espérance de vie estimée</td>
+    </tr>
+    <tr>
+      <td>Décembre 2026</td>
+      <td>L'espérance de vie de départ dépend de l'âge et du sexe, et non plus du sexe seul ; les heures de sport comptent dans l'âge biologique</td>
+      <td>Partir de l'espérance de vie à la naissance sous-estimait le temps restant, surtout après 65 ans. Les tranches de sport existaient dans les règles mais n'étaient plus reliées aux heures saisies</td>
     </tr>
   </tbody>
 </table>

@@ -216,6 +216,70 @@
     .support-btn-alt{background:transparent;color:var(--amber-lt);border:1px solid var(--amber-dk)}
     .support-btn-alt:hover{background:rgba(245,158,11,.18);color:var(--amber-lt)}
 
+    /* E-BOOK : encart d'article et fenêtre (accueil, /blog/) */
+    .ebook-box{display:grid;grid-template-columns:120px 1fr;gap:24px;align-items:center;background:var(--surface);
+      border:1px solid var(--border);border-top:3px solid var(--green);border-radius:var(--radius);padding:22px 24px;margin:40px 0}
+    .ebook-box img,.ebook-pop img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:4px;
+      box-shadow:0 8px 20px -8px rgba(24,24,27,.35)}
+    .ebook-box p,.ebook-pop p{text-align:left;margin:0}
+    .ebook-box .ebook-label,.ebook-pop .ebook-label{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green-lt);margin-bottom:6px}
+    .ebook-box .ebook-title,.ebook-pop .ebook-title{font-size:1.15rem;font-weight:800;letter-spacing:-.02em;line-height:1.3;color:var(--text);margin-bottom:8px}
+    .ebook-box .ebook-text,.ebook-pop .ebook-text{font-size:.9rem;line-height:1.6;color:var(--muted);margin-bottom:14px}
+    .ebook-box .ebook-btn,.ebook-pop .ebook-btn{display:inline-block;background:var(--amber);color:#000;text-decoration:none;padding:10px 20px;border-radius:10px;font-size:.9rem;font-weight:700}
+    .ebook-box .ebook-btn:hover,.ebook-pop .ebook-btn:hover{background:var(--amber-dk);color:#000}
+    .ebook-box .ebook-note,.ebook-pop .ebook-note{font-size:.8rem;line-height:1.5;color:var(--muted);margin-top:10px}
+    .ebook-box .ebook-note a{color:var(--amber-lt)}
+    .ebook-veil{position:fixed;inset:0;z-index:2147483001;background:rgba(24,24,27,.45)}
+    .ebook-pop{position:fixed;z-index:2147483002;left:50%;top:50%;transform:translate(-50%,-50%);width:min(600px,calc(100vw - 40px));
+      display:grid;grid-template-columns:170px 1fr;gap:30px;align-items:center;background:var(--surface);
+      border-top:4px solid var(--green);border-radius:18px;padding:34px;box-shadow:0 30px 80px -20px rgba(24,24,27,.5)}
+    .ebook-pop .ebook-title{font-size:1.4rem}
+    .ebook-pop[hidden],.ebook-veil[hidden]{display:none}
+    .ebook-close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;border-radius:50%;background:var(--surface2);
+      color:var(--text);font-size:1.3rem;line-height:1;cursor:pointer}
+    @media(max-width:600px){
+      .ebook-box{grid-template-columns:84px 1fr;gap:16px;padding:18px 16px;align-items:start}
+      .ebook-veil{display:none}
+      .ebook-pop{left:10px;right:10px;top:auto;bottom:10px;width:auto;transform:none;grid-template-columns:60px 1fr;gap:14px;padding:14px 52px 14px 14px;border-radius:14px}
+      .ebook-pop .ebook-label,.ebook-pop .ebook-text,.ebook-pop .ebook-note{display:none}
+      .ebook-pop .ebook-title{font-size:.98rem}
+      .ebook-pop .ebook-btn{padding:8px 14px;font-size:.85rem}
+    }
+    @media print{.ebook-box,.ebook-pop,.ebook-veil{display:none}}
+
+    /* BLOG : colonne de droite (ordinateur), encart dans l'article (mobile et tablette) */
+    .blog-side{display:none}
+    @media(min-width:1024px){
+      .blog-cols{display:grid;grid-template-columns:minmax(0,1fr) 264px;gap:28px;align-items:stretch;max-width:1024px;margin:0 auto;padding:0 24px}
+      .blog-cols>.content-wrap{max-width:none;width:100%;margin:16px 0}
+      .blog-side{display:block;padding:16px 0}
+      .blog-side-in{position:sticky;top:76px;display:flex;flex-direction:column;gap:14px}
+      .blog-cols .ebook-box{display:none}
+    }
+    .side-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;text-align:center}
+    .side-ebook{border-top:3px solid var(--green)}
+    .side-card img{display:block;width:150px;height:auto;margin:0 auto 16px;border:1px solid var(--border);border-radius:4px;box-shadow:0 10px 24px -10px rgba(24,24,27,.4)}
+    .side-card .ebook-label{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green-lt);margin-bottom:6px}
+    .side-title{font-weight:800;font-size:1rem;margin-bottom:4px}
+    .side-text{font-size:.85rem;line-height:1.55;color:var(--muted);margin-bottom:12px}
+    .side-card .ebook-btn{display:block;background:var(--amber);color:#000;text-decoration:none;padding:11px 14px;border-radius:10px;font-size:.9rem;font-weight:700}
+    .side-card .ebook-btn:hover{background:var(--amber-dk)}
+    .side-card .ebook-note{font-size:.76rem;color:var(--muted);margin-top:8px}
+    .side-link{font-size:.88rem;font-weight:700;color:var(--amber-lt)}
+    @media print{.blog-side{display:none}.blog-cols{display:block}}
+
+    /* Tableaux larges : défilement dans le tableau, pas de toute la page */
+    @media(max-width:600px){article table{display:block;overflow-x:auto}}
+
+    /* PAGES DE FOND DU BLOG : même présentation que les articles (remplace leurs styles locaux) */
+    .pilier .breadcrumb{display:none}
+    .pilier .ap-hero{text-align:left;padding:0;margin-bottom:24px}
+    .pilier .ap-hero h1{font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.15;margin-bottom:16px}
+    .pilier [class*=card] p:last-child{margin-bottom:0}
+    .pilier .ap-hero p{font-size:1rem;line-height:1.8;max-width:none;margin:0}
+    .pilier .ap-section-title{font-size:1.4rem;font-weight:700;letter-spacing:-.02em;border:0;padding:0;margin:40px 0 12px}
+    .pilier .prose{font-size:1rem;line-height:1.8;color:rgba(24,24,27,.85);margin-bottom:16px}
+
     /* FOOTER */
     .site-footer{background:var(--surface);border-top:1px solid var(--border);
       padding:36px 24px;text-align:center}
@@ -319,9 +383,18 @@
 </nav>
 
 <main>
+  {% if page.url contains '/blog/' %}
+  <div class="blog-cols">
   <div class="content-wrap">
     {{ content }}
   </div>
+  {% include blog-side.html %}
+  </div>
+  {% else %}
+  <div class="content-wrap">
+    {{ content }}
+  </div>
+  {% endif %}
 </main>
 
 <footer class="site-footer">
@@ -332,6 +405,7 @@
         <a class="footer-link" href="/">Accueil</a>
         <a class="footer-link" href="/montre/">La Montre</a>
         <a class="footer-link" href="/blog/">Blog</a>
+        <a class="footer-link" href="/guide-longevite/">Guide gratuit (PDF)</a>
         <a class="footer-link" href="/faq/">FAQ</a>
       </div>
       <div class="footer-col">
@@ -349,6 +423,8 @@
     </p>
   </div>
 </footer>
+
+{% if page.url == '/' or page.url == '/blog/' %}{% include ebook-popup.html %}{% endif %}
 
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>

@@ -71,6 +71,10 @@ Gabarit de référence : `_posts/2026-11-04-montre-de-vie-vs-cleage.html`.
 
 **Composants disponibles :** `callout`, `cta-montre`, `support-box` (via l'include), `further-reading`, `faq-item`, `disclaimer`, `sources`. Pas de nouvelle classe sans raison.
 
+**Encart e-book :** inséré automatiquement par le layout avant la troisième section `<h2>` de chaque article et page pilier (mobile et tablette) ; sur ordinateur, c'est la colonne de droite (`_includes/blog-side.html`) qui l'affiche. Ne pas l'ajouter à la main. Front matter : `ebook_section: 4` pour le déplacer, `ebook: false` pour le retirer.
+
+**Pages de fond** (`blog/<slug>/index.html`) : `layout: pilier`, qui leur donne la même présentation que les articles.
+
 **Signature :** pas de nom de personne dans la ligne `post-meta` (date, temps de lecture seulement), ni dans le JSON-LD (`Organization` « Montre de Vie »).
 
 **Lecture :** temps de lecture estimé réaliste (environ 200 mots par minute).

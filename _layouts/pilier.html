@@ -1,0 +1,24 @@
+---
+layout: default
+---
+{% comment %}Pages de fond de /blog/ : même présentation que les articles (post.html). Les styles communs sont dans default.html, sous .pilier.{% endcomment %}
+<img
+  src="/assets/img/illustration-blog-memento-mori.png"
+  width="1672" height="941"
+  alt="Memento Mori - Montre de Vie - Âge biologique et longévité au Luxembourg"
+  style="width:100%;max-width:720px;height:auto;border-radius:14px;margin-bottom:40px;display:block;object-fit:cover;"
+>
+
+<a class="back-link" href="/blog/">← Retour au blog</a>
+
+<article class="pilier">
+{% include ebook-article.html html=content %}
+</article>
+
+{% unless page.rating == false %}
+{% include rating-box.html %}
+{% endunless %}
+
+{% unless page.support == false or content contains 'support-box' %}
+{% include support-box.html %}
+{% endunless %}

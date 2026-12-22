@@ -247,6 +247,39 @@
     }
     @media print{.ebook-box,.ebook-pop,.ebook-veil{display:none}}
 
+    /* BLOG : colonne de droite (ordinateur), encart dans l'article (mobile et tablette) */
+    .blog-side{display:none}
+    @media(min-width:1024px){
+      .blog-cols{display:grid;grid-template-columns:minmax(0,1fr) 264px;gap:28px;align-items:stretch;max-width:1024px;margin:0 auto;padding:0 24px}
+      .blog-cols>.content-wrap{max-width:none;width:100%;margin:16px 0}
+      .blog-side{display:block;padding:16px 0}
+      .blog-side-in{position:sticky;top:76px;display:flex;flex-direction:column;gap:14px}
+      .blog-cols .ebook-box{display:none}
+    }
+    .side-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;text-align:center}
+    .side-ebook{border-top:3px solid var(--green)}
+    .side-card img{display:block;width:150px;height:auto;margin:0 auto 16px;border:1px solid var(--border);border-radius:4px;box-shadow:0 10px 24px -10px rgba(24,24,27,.4)}
+    .side-card .ebook-label{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green-lt);margin-bottom:6px}
+    .side-title{font-weight:800;font-size:1rem;margin-bottom:4px}
+    .side-text{font-size:.85rem;line-height:1.55;color:var(--muted);margin-bottom:12px}
+    .side-card .ebook-btn{display:block;background:var(--amber);color:#000;text-decoration:none;padding:11px 14px;border-radius:10px;font-size:.9rem;font-weight:700}
+    .side-card .ebook-btn:hover{background:var(--amber-dk)}
+    .side-card .ebook-note{font-size:.76rem;color:var(--muted);margin-top:8px}
+    .side-link{font-size:.88rem;font-weight:700;color:var(--amber-lt)}
+    @media print{.blog-side{display:none}.blog-cols{display:block}}
+
+    /* Tableaux larges : défilement dans le tableau, pas de toute la page */
+    @media(max-width:600px){article table{display:block;overflow-x:auto}}
+
+    /* PAGES DE FOND DU BLOG : même présentation que les articles (remplace leurs styles locaux) */
+    .pilier .breadcrumb{display:none}
+    .pilier .ap-hero{text-align:left;padding:0;margin-bottom:24px}
+    .pilier .ap-hero h1{font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.15;margin-bottom:16px}
+    .pilier [class*=card] p:last-child{margin-bottom:0}
+    .pilier .ap-hero p{font-size:1rem;line-height:1.8;max-width:none;margin:0}
+    .pilier .ap-section-title{font-size:1.4rem;font-weight:700;letter-spacing:-.02em;border:0;padding:0;margin:40px 0 12px}
+    .pilier .prose{font-size:1rem;line-height:1.8;color:rgba(24,24,27,.85);margin-bottom:16px}
+
     /* FOOTER */
     .site-footer{background:var(--surface);border-top:1px solid var(--border);
       padding:36px 24px;text-align:center}
@@ -350,9 +383,18 @@
 </nav>
 
 <main>
+  {% if page.url contains '/blog/' %}
+  <div class="blog-cols">
   <div class="content-wrap">
-    {% if page.layout != 'post' and page.url contains '/blog/' and page.url != '/blog/' %}{% include ebook-article.html html=content %}{% else %}{{ content }}{% endif %}
+    {{ content }}
   </div>
+  {% include blog-side.html %}
+  </div>
+  {% else %}
+  <div class="content-wrap">
+    {{ content }}
+  </div>
+  {% endif %}
 </main>
 
 <footer class="site-footer">

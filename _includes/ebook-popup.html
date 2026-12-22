@@ -20,6 +20,8 @@
   veil.addEventListener('click',close);
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
   setTimeout(function(){
+    var side=document.querySelector('.side-ebook');
+    if(side&&side.offsetParent)return; /* la colonne de droite montre déjà l'e-book */
     try{localStorage.setItem(KEY,'1')}catch(e){return}
     pop.hidden=false;veil.hidden=false;
   },8000);

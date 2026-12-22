@@ -1,0 +1,17 @@
+{% comment %}Colonne de droite du blog (ordinateur seulement). Sur mobile, l'encart dans l'article prend le relais.{% endcomment %}
+<aside class="blog-side" aria-label="Guide gratuit et calculateur">
+  <div class="blog-side-in">
+    <div class="side-card side-ebook">
+      <a href="/guide-longevite/"><img src="/assets/guide-longevite/couverture-guide-longevite.webp" alt="Couverture du guide « Suivre sa longévité sans se prendre la tête »" width="480" height="681"></a>
+      <p class="ebook-label">E-book gratuit</p>
+      <p class="side-text">Sommeil, alimentation, compléments : ce que disent les études, avec une feuille de suivi à imprimer.</p>
+      <a class="ebook-btn" href="{{ site.guide_url }}" {% if site.guide_url contains 'payhip.com' %}target="_blank" rel="noopener"{% else %}download{% endif %}>Recevoir le guide</a>
+      <p class="ebook-note">{% if site.guide_url contains 'payhip.com' %}Envoyé par e-mail via Payhip.{% else %}Sans compte ni e-mail.{% endif %}</p>
+    </div>
+    <div class="side-card">
+      <p class="side-title">Ton âge biologique</p>
+      <p class="side-text">Une estimation gratuite, sans compte.</p>
+      <a class="side-link" href="/montre/">Lancer le calculateur →</a>
+    </div>
+  </div>
+</aside>
